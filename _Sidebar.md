@@ -8,15 +8,16 @@
 <u>User Guide</u>
 * [Background](empty)
 * [Compiling](empty)
+* [OpenMP](empty)
 * [The YAML File](empty)
 * [Parameters](empty)
 * [Initial Conditions](empty)
 * [Boundary Conditions](empty)
 * [Reservoirs](empty)
 * [Runoff Forcings](empty)
-* [Output Files] (empty)
+* [Output Files](empty)
 
 <u>Programmer Guide</u>
-* [Point 1](empty)
-* [Point 2](empty)
-* [Point 3](empty)
+* [Style Guide](empty)
+* [Code Structure](empty)
+* [Performance](empty)
