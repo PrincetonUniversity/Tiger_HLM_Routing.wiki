@@ -15,5 +15,6 @@ git clone https://github.com/PrincetonUniversity/Tiger_HLM_Routing
 
 To retrieve the latest updates, navigate into the project directory and run:
 
-```bash
+```
 git pull
+```
