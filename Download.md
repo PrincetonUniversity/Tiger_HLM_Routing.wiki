@@ -1,4 +1,4 @@
-# Please Read
+## Please Read
 
 This program is free software; you can redistribute it and/or modify it under the terms of the [MIT License](https://opensource.org/licenses/MIT).
 
@@ -11,3 +11,8 @@ The latest version of the code is available on the GitHub repository. You can do
 
 ```bash
 git clone https://github.com/PrincetonUniversity/Tiger_HLM_Routing
+
+To retrieve the latest updates, navigate into the project directory and run:
+
+```bash
+git pull
