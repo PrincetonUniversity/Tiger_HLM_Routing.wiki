@@ -4,7 +4,7 @@ The Tiger Hillslope Link Model (HLM) is a complete rewrite of the original HLM i
 
 The code is open to everyone, and we’re continually adding new features that will be released after they’ve been thoroughly tested.
 
-Each release will eventually be accompanied with a DOI from zenodo for transparency and once the model parameters is accepted will also be linked to that as well. 
+Each release will eventually be accompanied with a DOI from zenodo for transparency and once the model software and validation papers are accepted, they will also be linked to that as well. 
 
 ## Learn More
 Documentation is provided using these wiki pages.
