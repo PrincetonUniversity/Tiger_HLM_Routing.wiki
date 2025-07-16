@@ -9,8 +9,9 @@ This program is distributed in the hope that it will be useful, but **WITHOUT AN
 
 The latest version of the code is available on the GitHub repository. You can download the code using any Git client. To clone the repository using Git, enter the following command:
 
-```bash
+```
 git clone https://github.com/PrincetonUniversity/Tiger_HLM_Routing
+```
 
 To retrieve the latest updates, navigate into the project directory and run:
 
