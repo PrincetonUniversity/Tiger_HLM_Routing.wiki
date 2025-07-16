@@ -1,7 +1,7 @@
 [<u>Home</u>](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki)
 
 <u>Getting Started</u>
-* [Download](empty)
+* [Download](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Download)
 * [Requirements](empty)
 * [Tutorial](empty)
 
