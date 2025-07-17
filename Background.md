@@ -20,7 +20,7 @@ Therefore, we assume all river fluxes move down stream (towards 1)
 Finally, for this code we utilized stream levels to group the links for parallel computation with OpenMP. For this example the levels would be as shown below:
 
 
-See the 
+See the [Tutorials page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Tutorial) and [Parameters page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Parameters) for an example of using networkx to compute the corresponding levels for a stream network. 
 
 # Nonlinear Routing Equation
 ### Equation
