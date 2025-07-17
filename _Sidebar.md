@@ -3,11 +3,11 @@
 <u>Getting Started</u>
 * [Download](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Download)
 * [Requirements](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Requirements)
-* [Tutorial](empty)
+* [Tutorial](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Tutorial)
 
 <u>User Guide</u>
 * [Background](empty)
-* [Compiling](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Tutorial)
+* [Compiling](empty)
 * [OpenMP](empty)
 * [The YAML File](empty)
 * [Parameters](empty)
