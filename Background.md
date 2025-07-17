@@ -24,18 +24,25 @@ Finally, for this code we utilized stream levels to group the links for parallel
 See the [Tutorials page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Tutorial) and [Parameters page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Parameters) for an example of using networkx to compute the corresponding levels for a stream network. 
 
 # Nonlinear Routing Equation
-### Equation
+## Equation
 The non-linear routing model transports runoff to the channels and is defined as:
 
-$\frac{dQ}{dt} = \frac{V_0}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{surface} + R_{subsurface})A_h + Q_{in})$
+$\frac{dQ}{dt} = \frac{V_0}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})$
 
-where components are defined as:
-- $Q$: Discharge at the current stream link ($m^3$/s)
-- Hillslope area ($A_h$, sq. km)
-- Stream segment length ($L$, km)
-- Discharge exponent ($\lambda_1$, dimensionless)
+where the components are defined as:
+*
+ * sdfd
+- $Q$: Discharge at a given stream link ($m^3$/s)
+- $Q_{in}$: Upstream discharge for a given stream link ($m^3/s$)
+- $Q_r$: Discharge normalizing constant defined as 1 $m^3$/s
+- $V_0$: Reference channel velocity ($m^2$/s)
+- $A_h$: Hillslope area ($km^2$)
+- $L$: Stream segment (link) length ($km$)
+- $\lambda_1$: Discharge exponent ($\lambda_1$, dimensionless)
+- $R_{total}$: Total runoff defined as combination of surface and subsurface runoff for a given hillslope ($mm/hr$)
 
-### Derivation of equation
+
+## Derivation of equation
 
 
 
