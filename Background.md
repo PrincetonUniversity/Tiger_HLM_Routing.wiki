@@ -5,18 +5,20 @@ The Tiger HLM is a distributed rainfall-runoff-streamflow model based on the ori
 # Landscape Decomposition
 Here, we can see a basic example of how the landscape is partitioned. Unlike a grid-based model, our approach uses a predefined structure for the hydrography. This is derived based on terrain models.
 
-1. We decompose the landscape into river networks (links):
+![decomposition](https://github.com/user-attachments/assets/3e44b593-90f0-4b7a-804b-fc40cbe12a6d)
 
+# Tree Structure
 
-2. and the hillslopes for a respective link:
+Based on this structure, the routing model requires a tree structure to solve the ODE. Below is an example:
 
-Based on this structure, the model requires a tree structure to solve the ODEs as shown below:
 
 Therefore, we assume all river fluxes move down stream (towards 1)
 
 
-# Nonlinear Routing Equation
+Finally, for this code we utilized stream levels to group the links for parallel computation with OpenMP. For this example the  
 
+
+# Nonlinear Routing Equation
 ### Equation
 The non-linear routing model transports runoff to the channels and is defined as:
 
