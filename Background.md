@@ -31,7 +31,7 @@ $\frac{dQ}{dt} = \frac{V_0}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{to
 
 where the components are defined as:
 - discharge:
-  - $Q$: Discharge at a given stream link ($m^3$/s)
+  - $Q$: Discharge at a given stream link ($m^3/s$)
   - $Q_{in}$: Upstream discharge for a given stream link ($m^3/s$)
   - $Q_r$: Discharge normalizing constant defined as 1 $m^3$/s
 - hillslope-link specific parameters:
