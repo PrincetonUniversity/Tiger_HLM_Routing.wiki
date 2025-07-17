@@ -45,7 +45,5 @@ where the components are defined as:
 
 ## Derivation of equation
 
+The nonlinear routing equation comes from the conservation of momentum applied at the hillslope level:
 
-
-
-***
