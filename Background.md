@@ -11,12 +11,16 @@ Here, we can see a basic example of how the landscape is partitioned. Unlike a g
 
 Based on this structure, the routing model requires a tree structure to solve the ODE. Below is an example:
 
+![network](https://github.com/user-attachments/assets/2484364f-7afc-4e32-8530-4b394dc329cf)
+
 
 Therefore, we assume all river fluxes move down stream (towards 1)
 
 
-Finally, for this code we utilized stream levels to group the links for parallel computation with OpenMP. For this example the  
+Finally, for this code we utilized stream levels to group the links for parallel computation with OpenMP. For this example the levels would be as shown below:
 
+
+See the 
 
 # Nonlinear Routing Equation
 ### Equation
