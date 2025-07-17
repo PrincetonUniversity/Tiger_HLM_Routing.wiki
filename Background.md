@@ -27,7 +27,7 @@ See the [Tutorials page](https://github.com/PrincetonUniversity/Tiger_HLM_Routin
 ## Equation
 The non-linear routing model transports runoff to the channels and is defined as:
 
-$\frac{dQ}{dt} = \frac{V_0}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})$
+$\frac{dQ}{dt} = \frac{v_o}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})$
 
 where the components are defined as:
 - discharge:
@@ -35,11 +35,28 @@ where the components are defined as:
   - $Q_{in}$: Upstream discharge for a given stream link ($m^3/s$)
   - $Q_r$: Discharge normalizing constant defined as 1 $m^3$/s
 - hillslope-link specific parameters:
-  - $V_0$: Reference channel velocity ($m^2$/s)
+  - $v_o$: Reference channel velocity ($m^2$/s)
   - $A_h$: Hillslope area ($km^2$)
   - $L$: Stream segment (link) length ($km$)
   - $\lambda_1$: Discharge exponent ($\lambda_1$, dimensionless)
 - forcing input:
   - $R_{total}$: Total runoff defined as combination of surface and subsurface runoff for a given hillslope ($mm/hr$)
 
+## Derivation 
+The equation a simplified form of the momentum conservation equation at the hillslope link level. A control volume approach is applied to each hillslope-link using mass conservation. 
+
+The outflow from a channel link can be determined assuming the cross-sectional area and flow depth is uniform over the link resulting in the following equations:
+
+$S_i(t) = a_{c} L$
+
+$Q_i(t)=a_c v_c(t)$
+
+substituting in for $a_c$:
+
+$q_i(t) = v_c(t)\frac{S_i(t)}{L}$
+
+Next, we defined v_c(t)
+
 For details on the derivation of the equations see: [Ayalew et al. 2014](https://doi.org/10.1016/j.advwatres.2013.11.010).
+
+
