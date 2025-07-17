@@ -73,11 +73,11 @@ $Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) \r
 
 At the hillslope level we can define the storage as: 
 
-$S(t) = -Q(t) + (R_{total}) + Q_{in}$ 
+$S(t) = -Q(t) + (R_{total})A_h + Q_{in}$ 
 
 and substituting back in:
 
-$Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \left( -Q(t) + (R_{total}) + Q_{in} \right) \right)^{\frac{1}{1-\lambda_1}}$
+$Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \left( -Q(t) + (R_{total})A_h + Q_{in} \right) \right)^{\frac{1}{1-\lambda_1}}$
 
 Taking the derivative of Q with respect to t:
 $\frac{dQ}{dt}$
