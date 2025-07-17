@@ -11,11 +11,11 @@
 * [OpenMP](OpenMP)
 * [The YAML File](YAML)
 * [Parameters](Parameters)
-* [Initial Conditions](Initial Conditions)
-* [Boundary Conditions](Boundary Conditions)
+* [Initial Conditions](InitialConditions)
+* [Boundary Conditions](BoundaryConditions)
 * [Reservoirs](Reservoirs)
-* [Runoff Forcings](Runoff Forcings)
-* [Output Files](Output Files)
+* [Runoff Forcings](RunoffForcings)
+* [Output Files](OutputFiles)
 
 <u>Programmer Guide</u>
 * [Style Guide](Style Guide)
