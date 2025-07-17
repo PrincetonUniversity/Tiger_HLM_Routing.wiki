@@ -7,7 +7,7 @@
 
 <u>User Guide</u>
 * [Background](empty)
-* [Compiling](empty)
+* [Compiling](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Tutorial)
 * [OpenMP](empty)
 * [The YAML File](empty)
 * [Parameters](empty)
