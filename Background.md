@@ -42,8 +42,4 @@ where the components are defined as:
 - forcing input:
   - $R_{total}$: Total runoff defined as combination of surface and subsurface runoff for a given hillslope ($mm/hr$)
 
-
-## Derivation of equation
-
-The nonlinear routing equation comes from the conservation of momentum applied at the hillslope level:
-
+For details on the derivation of the equations see: [Ayalew et al. 2014](https://doi.org/10.1016/j.advwatres.2013.11.010).
