@@ -1,8 +1,22 @@
+# Hillslope-Link (HLM) Modeling Concept
+The Tiger HLM is a distributed rainfall-runoff-streamflow model based on the original concept of HLM developed by the Iowa Flood Center (IFC) at the University of Iowa. The concept of HLM is that hydrologic processes are simulated by partitioning the landscape into self-contained hydrologic response units consisting of hillslopes that are connected to river channel links. This partitioning allows the formulation of a system of ordinary differential equations for all fluxes in the model that is solved to simulate streamflow at every river network link based on the scaling laws of river networks. For the routing component only a single ODE is implemented to convert runoff to streamflow. Here we provided a basic overview of the routing scheme. 
+
+
 # Landscape Decomposition
+Here, we can see a basic example of how the landscape is partitioned. Unlike a grid-based model, our approach uses a predefined structure for the hydrography. This is derived based on terrain models.
+
+1. We decompose the landscape into river networks (links):
 
 
+2. and the hillslopes for a respective link:
 
+Based on this structure, the model requires a tree structure to solve the ODEs as shown below:
+
+Therefore, we assume all river fluxes move down stream (towards 1)
 
 
 # Nonlinear Routing Equation
 
+The non-linear routing model transports runoff to the channels and is defined as:
+
+$\frac{dQ}{dt} = \frac{V_0}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{surface} + R_{subsurface})A_h + Q_{in})$
