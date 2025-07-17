@@ -19,6 +19,7 @@ Therefore, we assume all river fluxes move down stream (towards 1)
 
 Finally, for this code we utilized stream levels to group the links for parallel computation with OpenMP. For this example the levels would be as shown below:
 
+![levels](https://github.com/user-attachments/assets/c329e363-fd54-4b47-a7e5-7205669191b7)
 
 See the [Tutorials page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Tutorial) and [Parameters page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Parameters) for an example of using networkx to compute the corresponding levels for a stream network. 
 
