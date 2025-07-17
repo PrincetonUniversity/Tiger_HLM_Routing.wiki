@@ -1,5 +1,5 @@
 # Hillslope-Link (HLM) Modeling Concept
-The Tiger HLM is a distributed rainfall-runoff-streamflow model based on the original concept of HLM developed by the Iowa Flood Center (IFC) at the University of Iowa. The concept of HLM is that hydrologic processes are simulated by partitioning the landscape into self-contained hydrologic response units consisting of hillslopes that are connected to river channel links. This partitioning allows the formulation of a system of ordinary differential equations for all fluxes in the model that is solved to simulate streamflow at every river network link based on the scaling laws of river networks. For the routing component only a single ODE is implemented to convert runoff to streamflow. Here we provided a basic overview of the routing scheme. 
+Tiger HLM is a distributed rainfall-runoff-streamflow model based on the original concept of HLM developed by the Iowa Flood Center (IFC). The concept of HLM is that hydrologic processes are simulated by partitioning the landscape into self-contained hydrologic response units consisting of hillslopes that are connected to river channel links. This partitioning allows the formulation of a system of ordinary differential equations for all fluxes in the model that is solved to simulate streamflow at every river network link based on the scaling laws of river networks. For the routing component only a single ODE is implemented to convert runoff to streamflow. Here we provided a basic overview of the routing scheme. 
 
 
 # Landscape Decomposition
@@ -30,19 +30,22 @@ The non-linear routing model transports runoff to the channels and is defined as
 $\frac{dQ}{dt} = \frac{V_0}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})$
 
 where the components are defined as:
-*
- * sdfd
-- $Q$: Discharge at a given stream link ($m^3$/s)
-- $Q_{in}$: Upstream discharge for a given stream link ($m^3/s$)
-- $Q_r$: Discharge normalizing constant defined as 1 $m^3$/s
-- $V_0$: Reference channel velocity ($m^2$/s)
-- $A_h$: Hillslope area ($km^2$)
-- $L$: Stream segment (link) length ($km$)
-- $\lambda_1$: Discharge exponent ($\lambda_1$, dimensionless)
-- $R_{total}$: Total runoff defined as combination of surface and subsurface runoff for a given hillslope ($mm/hr$)
+- discharge:
+  - $Q$: Discharge at a given stream link ($m^3$/s)
+  - $Q_{in}$: Upstream discharge for a given stream link ($m^3/s$)
+  - $Q_r$: Discharge normalizing constant defined as 1 $m^3$/s
+- hillslope-link specific parameters:
+  - $V_0$: Reference channel velocity ($m^2$/s)
+  - $A_h$: Hillslope area ($km^2$)
+  - $L$: Stream segment (link) length ($km$)
+  - $\lambda_1$: Discharge exponent ($\lambda_1$, dimensionless)
+- forcing input:
+  - $R_{total}$: Total runoff defined as combination of surface and subsurface runoff for a given hillslope ($mm/hr$)
 
 
 ## Derivation of equation
 
 
 
+
+***
