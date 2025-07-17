@@ -27,7 +27,7 @@ See the [Tutorials page](https://github.com/PrincetonUniversity/Tiger_HLM_Routin
 ## Equation
 The non-linear routing model transports runoff to the channels and is defined as:
 
-$\frac{dQ}{dt} = \frac{v_o}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})$
+$\frac{dQ}{dt} = \frac{v_o}{(1-\lambda_1)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})$
 
 where the components are defined as:
 - discharge:
@@ -47,15 +47,41 @@ The equation a simplified form of the momentum conservation equation at the hill
 
 The outflow from a channel link can be determined assuming the cross-sectional area and flow depth is uniform over the link resulting in the following equations:
 
-$S_i(t) = a_{c} L$
+$S(t) = a_{c} L$
 
-$Q_i(t)=a_c v_c(t)$
+$Q(t)=a_c v_c(t)$
 
 substituting in for $a_c$:
 
-$q_i(t) = v_c(t)\frac{S_i(t)}{L}$
+$Q(t) = v_c(t)\frac{S(t)}{L}$
 
-Next, we defined v_c(t)
+Next, we define $v_c(t)$ using the velocity-discharge power law relationship:
+
+$v_c(t) = v_o * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1}$
+
+Substituting velocity into the discharge equation:
+
+$Q(t) = v_o * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{S(t)}{L} $
+
+Rearranging for $Q(t)$:
+
+$Q(t)^{1-\lambda_1} = \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) $
+
+or 
+
+$Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) \right)^{\frac{1}{1-\lambda_1}}$
+
+At the hillslope level we can define the storage as: 
+
+$S(t) = -Q(t) + (R_{total}) + Q_{in}$ 
+
+and substituting back in:
+
+$Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \left( -Q(t) + (R_{total}) + Q_{in} \right) \right)^{\frac{1}{1-\lambda_1}}$
+
+Taking the derivative of Q with respect to t:
+$\frac{dQ}{dt}$
+
 
 For details on the derivation of the equations see: [Ayalew et al. 2014](https://doi.org/10.1016/j.advwatres.2013.11.010).
 
