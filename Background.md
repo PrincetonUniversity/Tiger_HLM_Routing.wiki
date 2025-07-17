@@ -17,6 +17,18 @@ Therefore, we assume all river fluxes move down stream (towards 1)
 
 # Nonlinear Routing Equation
 
+### Equation
 The non-linear routing model transports runoff to the channels and is defined as:
 
 $\frac{dQ}{dt} = \frac{V_0}{(1-\lambda)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{surface} + R_{subsurface})A_h + Q_{in})$
+
+where components are defined as:
+- $Q$: Discharge at the current stream link ($m^3$/s)
+- Hillslope area ($A_h$, sq. km)
+- Stream segment length ($L$, km)
+- Discharge exponent ($\lambda_1$, dimensionless)
+
+### Derivation of equation
+
+
+
