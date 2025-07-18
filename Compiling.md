@@ -1,4 +1,4 @@
-# Makefile  
+## Makefile  
 The codebase uses a manually written `Makefile` located in the top-level directory that has been tested on the Tiger3 HPC system. To build the project, you can use standard `make` commands. Additionally, make sure that HDF5 and NETCDF modules or paths are defined before building. 
 
 Before compiling, it is strongly recommended that you clean any previously built files to ensure a fresh and consistent build:
@@ -25,7 +25,7 @@ Additionally, if compiling on Tiger3 you can directly use the compile script pro
 ./compile.sh
 ```
 
-# Compiler and Flags  
+##  Compiler and Flags  
 
 The code uses the GNU C++ compiler (`g++`) and is written in **C++17**. The Makefile includes optimization flags designed to improve performance on modern hardware:
 
@@ -48,7 +48,7 @@ LDFLAGS := -lboost_system -L${NETCDF_PATH}/lib64 -lnetcdf
 
 Ensure that the NETCDF_PATH environment variable is set correctly and points to a valid NetCDF installation.
 
-# Source Organization
+## Source Organization
 
 The code is organized into several directories, and the Makefile automatically compiles all source files under `src/`, including nested directories like `src/I_O` and `src/utils`.
 
@@ -60,7 +60,7 @@ build/        → Object files
 bin/          → Final binary  
 ```
 
-# Compatibility
+## Compatibility
 
 The code is portable and should compile with any modern C++ compiler that supports:
 * C++17
