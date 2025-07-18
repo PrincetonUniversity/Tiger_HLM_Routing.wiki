@@ -1,13 +1,13 @@
-# Hillslope-Link (HLM) Modeling Concept
+## Hillslope-Link (HLM) Modeling Concept
 Tiger HLM is a distributed rainfall-runoff-streamflow model based on the original concept of HLM developed by the Iowa Flood Center (IFC). The concept of HLM is that hydrologic processes are simulated by partitioning the landscape into self-contained hydrologic response units consisting of hillslopes that are connected to river channel links. This partitioning allows the formulation of a system of ordinary differential equations for all fluxes in the model that is solved to simulate streamflow at every river network link based on the scaling laws of river networks. For the routing component only a single ODE is implemented to convert runoff (surface+subsurface) to streamflow. Here we provided a basic overview of the routing scheme. 
 
 
-# Landscape Decomposition
+## Landscape Decomposition
 Here, we can see a basic example of how the landscape is partitioned. Unlike a grid-based model, our approach uses a predefined structure for the hydrography. This is derived based on terrain models.
 
 ![decomposition](https://github.com/user-attachments/assets/3e44b593-90f0-4b7a-804b-fc40cbe12a6d)
 
-# Tree Structure
+## Tree Structure
 
 Based on this structure, the routing model requires a tree structure to solve the ODE. Below is an example:
 
@@ -16,15 +16,14 @@ Based on this structure, the routing model requires a tree structure to solve th
 
 Therefore, we assume all river fluxes move down stream (towards 1)
 
-
 Finally, for this code we utilized stream levels to group the links for parallel computation with OpenMP. For this example the levels would be as shown below:
 
 ![levels](https://github.com/user-attachments/assets/c329e363-fd54-4b47-a7e5-7205669191b7)
 
 See the [Tutorials page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Tutorial) and [Parameters page](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Parameters) for an example of using networkx to compute the corresponding levels for a stream network. 
 
-# Nonlinear Routing Equation
-## Equation
+## Nonlinear Routing Equation
+### Equation
 The non-linear routing model transports runoff to the channels and is defined as:
 
 $$
@@ -44,7 +43,7 @@ where the components are defined as:
 - forcing input:
   - $R_{total}$: Total runoff defined as combination of surface and subsurface runoff for a given hillslope ($mm/hr$)
 
-## Derivation 
+### Derivation 
 The equation a simplified form of the momentum conservation equation at the hillslope link level. A control volume approach is applied to each hillslope-link using mass conservation to determine the change in channel storage as the incoming flow from upstream, hillslope runoff, and the outflow at the link. This can be defined as: 
 
 $$
