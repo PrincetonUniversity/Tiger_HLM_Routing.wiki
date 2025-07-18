@@ -1,4 +1,4 @@
-This project uses **OpenMP** for shared-memory parallelization, allowing it to leverage multiple CPU cores for significant speedup—especially when run on multi-core or multi-socket systems.
+This project uses **OpenMP** for shared-memory parallelization, allowing it to leverage multiple CPU cores for significant speedup.
 
 # Overview of OpenMP
 
