@@ -25,6 +25,7 @@ If `flag` is set to `0`, the model uses a constant discharge value for all links
 If `flag` is set to `1`, the model reads initial conditions from a NetCDF file. The file must contain:
 - A 1D float variable containing the discharge values
 - A 1D integer variable containing the corresponding LinkIDs
+This option is to be used when restarting from generated snapshot files. 
 
 Required fields:
 - `filename`: Path to the NetCDF file
