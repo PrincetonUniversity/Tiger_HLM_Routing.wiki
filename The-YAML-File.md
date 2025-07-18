@@ -30,13 +30,13 @@ parameters:
 initial_conditions:
   flag: 0  
   initial_value: 1.0
-  filename: "/scratch/gpfs/GVILLARI/am2192/snapshot.nc"
+  filename: "/inputs/snapshot.nc"
   varname: "snapshot"
   id_varname: "LinkID"
 
 boundary_conditions:
   flag: 0 
-  folder: "/scratch/gpfs/GVILLARI/am2192/routing/BC.nc"
+  folder: "/inputs/BC.nc"
   varname: "BC"
   id_varname: "LinkID"
   resolution: 60
@@ -47,7 +47,7 @@ reservoir:
 
 runoff:
   flag: 1 
-  folder: "/data/"
+  folder: "/runoff_data/"
   varname: "ro"
   id_varname: "LinkID"
   resolution: 60
@@ -106,7 +106,7 @@ output:
   - **`flag`**: Selects the runoff input method:
     - `0` — Single NetCDF file with all time steps.
     - `1` — Multiple NetCDF files, typically one per timestep or group.
-  - **`folder`**: Path to the NetCDF file or folder containing multiple input files.
+  - **`folder`**: Path to the NetCDF file or folder containing multiple input files. All netcdf files in a path will be used in the simulation. 
   - **`varname`**: Variable name in the NetCDF files (only if `flag = 1`).
   - **`id_varname`**: Name of the link ID variable (only if `flag = 1`).
   - **`resolution`**: Temporal resolution of the runoff data in minutes.
