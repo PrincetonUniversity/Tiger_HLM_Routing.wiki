@@ -43,7 +43,10 @@ where the components are defined as:
   - $R_{total}$: Total runoff defined as combination of surface and subsurface runoff for a given hillslope ($mm/hr$)
 
 ## Derivation 
-The equation a simplified form of the momentum conservation equation at the hillslope link level. A control volume approach is applied to each hillslope-link using mass conservation. 
+The equation a simplified form of the momentum conservation equation at the hillslope link level. A control volume approach is applied to each hillslope-link using mass conservation to determine the change in channel storage as the incoming flow from upstream, hillslope runoff, and the outflow at the link. This can be defined as: 
+
+$\frac{dS(t)}{dt} = -Q(t) + (R_{total}*A_h)(t) + Q_{in}(t)$  
+
 
 The outflow from a channel link can be determined assuming the cross-sectional area and flow depth is uniform over the link resulting in the following equations:
 
@@ -51,7 +54,7 @@ $S(t) = a_{c} L$
 
 $Q(t)=a_c v_c(t)$
 
-substituting in for $a_c$:
+Substituting in for $a_c$:
 
 $Q(t) = v_c(t)\frac{S(t)}{L}$
 
@@ -71,18 +74,25 @@ or
 
 $Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) \right)^{\frac{1}{1-\lambda_1}}$
 
-At the hillslope level we can define the storage as: 
 
-$S(t) = -Q(t) + (R_{total})A_h + Q_{in}$ 
+Now, we can define the ODE as:
 
-and substituting back in:
+$\frac{dQ(t)}{dt} = Q'(t)$ 
 
-$Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \left( -Q(t) + (R_{total})A_h + Q_{in} \right) \right)^{\frac{1}{1-\lambda_1}}$
+The equations above we can differentiate w.r.t to time:
 
-Taking the derivative of Q with respect to t:
-$\frac{dQ}{dt}$
+$\frac{d}{dt} \left [Q(t)^{1-\lambda_1} \right ] = \frac{d}{dt} \left [ \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) \right ]$
 
+the left side becomes: $(1-\lambda_1)Q(t)^{-\lambda_1}\frac{dQ(t)}{dt}$
 
-For details on the derivation of the equations see: [Ayalew et al. 2014](https://doi.org/10.1016/j.advwatres.2013.11.010).
+the right side becomes: $\frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt}$
 
+solving for $\frac{dQ(t)}{dt}$:
 
+$\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt} $
+
+Finally, substituting in for $\frac{dS(t)}{dt}$:
+
+$\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} (-Q(t) + (R_{total}*A_h)(t) + Q_{in}(t)) $
+
+The original derivation of the equations can be found in [Ayalew et al. 2014](https://doi.org/10.1016/j.advwatres.2013.11.010).
