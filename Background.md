@@ -82,9 +82,7 @@ the left side becomes: $(1-\lambda_1)Q(t)^{-\lambda_1}\frac{dQ(t)}{dt}$
 
 the right side becomes: $\frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt}$
 
-solving for $\frac{dQ(t)}{dt}$:
-
-$\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt} $
+solving for $\frac{dQ(t)}{dt}$: $\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt} $
 
 Finally, substituting in for $\frac{dS(t)}{dt}$:
 
