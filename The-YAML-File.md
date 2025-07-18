@@ -9,7 +9,7 @@ This YAML file is passed as a command-line argument when running the executable.
 ./bin/routing config.yaml
 ```
 
-The program will parse the `config.yaml` file at runtime and use the specified values to initialize the simulation.
+The program will parse the `config.yaml` file at runtime and use the specified values to initialize the simulation. Any options not used in the simulation can be left blank. 
 
 Below is a representative example of the configuration YAML file used to control the simulation:
 
