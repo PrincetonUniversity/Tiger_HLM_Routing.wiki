@@ -2,7 +2,7 @@ This project uses **OpenMP** for shared-memory parallelization, allowing it to l
 
 # Overview of OpenMP
 
-[OpenMP](https://www.openmp.org/) (Open Multi-Processing) is a widely supported API for parallel programming in C, C++, and Fortran. It provides a simple syntax using compiler directives to parallelize loops and sections of code across threads that share memory.
+[OpenMP](https://www.openmp.org/) (Open Multi-Processing) is a widely supported API for parallel programming in C++. It provides a simple syntax using compiler directives to parallelize loops and sections of code across threads that share memory.
 
 In this project, OpenMP is enabled through the compiler flag:
 
