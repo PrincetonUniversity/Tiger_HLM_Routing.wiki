@@ -70,11 +70,6 @@ Rearranging for $Q(t)$:
 
 $Q(t)^{1-\lambda_1} = \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) $
 
-or 
-
-$Q(t) = \left( \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) \right)^{\frac{1}{1-\lambda_1}}$
-
-
 Now, we can define the ODE as:
 
 $\frac{dQ(t)}{dt} = Q'(t)$ 
