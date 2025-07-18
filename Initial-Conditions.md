@@ -35,3 +35,4 @@ Required fields:
 - Use `flag = 0` when initializing simple synthetic tests or when no saved state is available.
 - Use `flag = 1` to resume from a previously saved state or to initialize from external hydrologic data.
 - Always ensure that the NetCDF file contains valid LinkIDs and matching discharge data.
+- Ensure that `filename`, `varname`, and `id_varname` match the actual NetCDF file contents.
