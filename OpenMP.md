@@ -1,6 +1,6 @@
 This project uses **OpenMP** for shared-memory parallelization, allowing it to leverage multiple CPU cores for significant speedup.
 
-# Overview of OpenMP
+## Overview of OpenMP
 
 [OpenMP](https://www.openmp.org/) (Open Multi-Processing) is a widely supported API for parallel programming in C++. It provides a simple syntax using compiler directives to parallelize loops and sections of code across threads that share memory.
 
@@ -18,7 +18,7 @@ And used in the code via:
 
 This directive tells the compiler to parallelize the following `for` loop using multiple threads.
 
-# Parallelization Strategy
+## Parallelization Strategy
 The core computation in this model processes a stream network consisting of multiple stream links, each belonging to a certain stream level. Within a given level, all stream links are independent, meaning they can be solved in parallel without conflict. This is known as an embarrassingly parallel problem.
 
 The algorithm follows these steps:
@@ -29,7 +29,7 @@ The algorithm follows these steps:
 
 This structure is highly scalable: the more threads available, the more stream links can be processed in parallel. It is especially efficient for dense stream networks where each level contains many links.
 
-# Thread Configuration
+## Thread Configuration
 By default, OpenMP runs with only 1 thread unless configured otherwise.
 
 To utilize multiple CPU cores on systems managed by SLURM (or similar schedulers), set the number of threads using the OMP_NUM_THREADS environment variable. For example:
