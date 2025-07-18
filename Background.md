@@ -27,7 +27,9 @@ See the [Tutorials page](https://github.com/PrincetonUniversity/Tiger_HLM_Routin
 ## Equation
 The non-linear routing model transports runoff to the channels and is defined as:
 
-$\frac{dQ}{dt} = \frac{v_o}{(1-\lambda_1)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})$
+$$
+\frac{dQ}{dt} = \frac{v_o}{(1-\lambda_1)L}(\frac{Q}{Q_r})^{\lambda_1}(-Q + (R_{total})A_h + Q_{in})
+$$
 
 where the components are defined as:
 - discharge:
@@ -45,47 +47,75 @@ where the components are defined as:
 ## Derivation 
 The equation a simplified form of the momentum conservation equation at the hillslope link level. A control volume approach is applied to each hillslope-link using mass conservation to determine the change in channel storage as the incoming flow from upstream, hillslope runoff, and the outflow at the link. This can be defined as: 
 
-$\frac{dS(t)}{dt} = -Q(t) + (R_{total}*A_h)(t) + Q_{in}(t)$  
-
+$$
+\frac{dS(t)}{dt} = -Q(t) + (R_{total}*A_h)(t) + Q_{in}(t)
+$$  
 
 The outflow from a channel link can be determined assuming the cross-sectional area and flow depth is uniform over the link resulting in the following equations:
 
-$S(t) = a_{c} L$
+$$
+S(t) = a_{c} L
+$$
 
-$Q(t)=a_c v_c(t)$
+$$
+Q(t)=a_c v_c(t)
+$$
 
 Substituting in for $a_c$:
 
-$Q(t) = v_c(t)\frac{S(t)}{L}$
+$$
+Q(t) = v_c(t)\frac{S(t)}{L}
+$$
 
 Next, we define $v_c(t)$ using the velocity-discharge power law relationship:
 
-$v_c(t) = v_o * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1}$
+$$
+v_c(t) = v_o * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1}
+$$
 
 Substituting velocity into the discharge equation:
 
-$Q(t) = v_o * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{S(t)}{L} $
+$$
+Q(t) = v_o * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{S(t)}{L} 
+$$
 
 Rearranging for $Q(t)$:
 
-$Q(t)^{1-\lambda_1} = \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) $
+$$
+Q(t)^{1-\lambda_1} = \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t)
+$$
 
 Now, we can define the ODE as:
 
-$\frac{dQ(t)}{dt} = Q'(t)$ 
+$$
+\frac{dQ(t)}{dt} = Q'(t)
+$$ 
 
 The equations above we can differentiate w.r.t to time:
 
-$\frac{d}{dt} \left [Q(t)^{1-\lambda_1} \right ] = \frac{d}{dt} \left [ \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) \right ]$
+$$
+\frac{d}{dt} \left [Q(t)^{1-\lambda_1} \right ] = \frac{d}{dt} \left [ \frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} S(t) \right ]
+$$
 
-the left side becomes: $(1-\lambda_1)Q(t)^{-\lambda_1}\frac{dQ(t)}{dt}$
+the left side becomes: 
+$$
+(1-\lambda_1)Q(t)^{-\lambda_1}\frac{dQ(t)}{dt}
+$$
 
-the right side becomes: $\frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt}$
+the right side becomes: 
+$$
+\frac{v_o}{L} * \left( \frac{1}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt}
+$$
 
-solving for $\frac{dQ(t)}{dt}$: $\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt} $
+solving for $\frac{dQ(t)}{dt}$: 
+$$
+\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} \frac{dS(t)}{dt}
+$$
 
 Finally, substituting in for $\frac{dS(t)}{dt}$:
 
-$\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} (-Q(t) + (R_{total}*A_h)(t) + Q_{in}(t)) $
+$$
+\frac{dQ(t)}{dt} = \frac{v_o}{(1-\lambda_1)L} * \left( \frac{Q(t)}{Q_r} \right )^{\lambda_1} (-Q(t) + (R_{total}*A_h)(t) + Q_{in}(t))
+$$
 
-The original derivation of the equations can be found in [Ayalew et al. 2014](https://doi.org/10.1016/j.advwatres.2013.11.010).
+The original derivation of the equations can be found in [Ayalew et al. 2014](https://doi.org/10.1016/j.advwatres.2013.11.010). One difference is we use the power-law relationship for velocity-discharge that does not include drainage area. 
