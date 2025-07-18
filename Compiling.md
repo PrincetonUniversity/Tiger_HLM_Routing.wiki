@@ -47,3 +47,31 @@ LDFLAGS := -lboost_system -L${NETCDF_PATH}/lib64 -lnetcdf
 ```
 
 Ensure that the NETCDF_PATH environment variable is set correctly and points to a valid NetCDF installation.
+
+# Source Organization
+
+The code is organized into several directories, and the Makefile automatically compiles all source files under `src/`, including nested directories like `src/I_O` and `src/utils`.
+
+Object files are stored in a separate `build/` directory, and the final binary is placed in the `bin/` directory:
+
+```css
+src/          → Source files  
+build/        → Object files  
+bin/          → Final binary  
+```
+
+# Compatibility
+
+The code is portable and should compile with any modern C++ compiler that supports:
+* C++17
+* OpenMP
+* Boost
+* NetCDF
+
+The default compiler is `g++`, but you may adapt the `Makefile` for use with:
+
+* Intel (icpc / icpx)
+* Clang (with OpenMP support)
+* Cray, PGI, or IBM XL C++ compilers
+
+For best results, use the latest version of your compiler, especially if building with OpenMP. Some older versions of Clang may not support OpenMP reliably.
