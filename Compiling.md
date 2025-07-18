@@ -33,3 +33,17 @@ The code uses the GNU C++ compiler (`g++`) and is written in **C++17**. The Make
 CXX := g++
 CXXFLAGS := -O3 -march=native -ffast-math -funroll-loops -fopenmp -DNDEBUG -std=c++17
 ```
+
+If you need to debug the code, an alternative debug configuration is also included (commented out):
+
+```makefile
+# CXXFLAGS := -O0 -g -std=c++17 -fno-omit-frame-pointer -fopenmp
+```
+
+The following libraries are linked during the build:
+
+```makefile
+LDFLAGS := -lboost_system -L${NETCDF_PATH}/lib64 -lnetcdf
+```
+
+Ensure that the NETCDF_PATH environment variable is set correctly and points to a valid NetCDF installation.
