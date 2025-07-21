@@ -19,5 +19,4 @@
 
 <u>Programmer Guide</u>
 * [Style Guide](Style-Guide)
-* [Code Structure](Code-Structure)
 * [Performance](Performance)
