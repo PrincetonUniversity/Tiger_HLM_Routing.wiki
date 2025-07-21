@@ -14,7 +14,9 @@ output:
 
 ## Option Definitions
 
-### Flag = 0: Constant Initial Value
+### Flag = 0: No time series outputs
+- No time series will be saved. Snapshots will be saved. 
+- Useful for benchmarking, debugging, or for spin up of initial conditions.
 
 ### Flag = 1: Constant Initial Value
 
