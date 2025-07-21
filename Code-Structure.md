@@ -5,19 +5,6 @@ The organizational structure of the Tiger HLM Routing is as follows:
 │   └── routing                 # Final executable for the routing model
 │
 ├── build                       # Intermediate build files (object files)
-│   ├── build_info.o            # Object file for build metadata (e.g., Git hash, timestamp)
-│   ├── end_info.o              # Object file for final reporting/logging routines
-│   ├── I_O                     # Object files for input/output modules
-│   │   ├── config_loader.o     # Compiled config file parser
-│   │   ├── inputs.o            # Compiled input loading logic (e.g., parameters, data)
-│   │   ├── node_info.o         # Compiled file for node/stream network metadata
-│   │   └── output_series.o     # Compiled file for time series output handling
-│   ├── main.o                  # Compiled main driver function
-│   ├── model_setup.o           # Compiled model initialization logic
-│   ├── omp_info.o              # Compiled file for OpenMP thread/runtime info
-│   ├── routing.o               # Compiled file for routing logic implementation
-│   └── utils                   # Object files for utility functions
-│       └── time.o              # Time/date utility functions (e.g., parsing, formatting)
 │
 ├── compile.sh                  # Shell script to compile the project manually
 │
