@@ -51,4 +51,30 @@ Each NetCDF file used for runoff input (whether a single file or multiple files 
 - The data must be ordered such that `ro[i, j]` corresponds to runoff for `LinkID[i]` at `Time[j]`.
 
 
-## User Guidelines
+## User Guidance
+
+Choosing between `flag = 0` and `flag = 1` depends on the domain size, simulation duration, and available computing resources:
+
+- **`flag = 0`** provides greater control over how much data is read at a time using `chunk_size`, but results in larger NetCDF files. This setup is ideal for:
+  - Smaller domains
+  - Short-term simulations (e.g., streamflow forecasts)
+  - Scenarios where file count should be minimized
+
+- **`flag = 1`** is better suited for:
+  - Large domains
+  - Long-term simulations (e.g., multi-decade hydrologic studies)
+  - Runoff outputs from the **Tiger HLM GPU** model, which produces smaller file sizes due to GPU memory constraints compared to CPU
+
+### Memory and Chunking Recommendations
+
+As a rule of thumb:
+
+- Determine the available memory per HPC node
+- Divide that memory by two (for buffer and other processes)
+- Use that value to estimate the maximum number of `LinkID × Time` data points that can fit into memory
+- This can help guide your choice of `chunk_size` (for `flag = 0`) or file duration (for `flag = 1`)
+
+### Important Notes
+
+- **Do not save model outputs in the same directory as the input runoff data**
+- **Simulations will run for as long as input files are**.    
