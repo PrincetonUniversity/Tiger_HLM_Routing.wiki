@@ -18,9 +18,22 @@ output:
 - No time series will be saved. Snapshots will be saved. 
 - Useful for benchmarking, debugging, or for spin up of initial conditions.
 
-### Flag = 1: Constant Initial Value
+### Flag = 1: Output by Stream Level
+- Outputs data for all stream links with a stream level greater than or equal to the specified `level`. Note: the minimum level that can be output is 1. Level 0 cannot be saved out. 
+- Recommended when working with hierarchical basins or when only major channels are of interest.
 
-### Flag = 2: Constant Initial Value
+### Flag = 2: Output by Link List
+- Outputs data only for the links explicitly listed in the link_list_filename `CSV file`.
+- Best for focusing on points of interest such as gages, outlets, or calibration points.
+
+Example CSV for `mylinks.csv`:
+```CSV
+100045
+100231
+100899
+101007
+```
+Each line corresponds to a LinkID to include in the outputs when flag = 2. Users should avoid placing level 0 stream links in this file as correct output cannot be guaranteed!
 
 ### Snapshots
 
