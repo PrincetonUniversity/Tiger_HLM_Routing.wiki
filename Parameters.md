@@ -25,10 +25,11 @@ Refer to the [background documentation](https://github.com/PrincetonUniversity/T
   Semicolon-separated routing parameters for each stream link in the format:  
   `A_h; L; λ₁; v₀`  
   where:  
-  - `A_h` = Hillslope area (m²)  
-  - `L` = Link length (m)  
-  - `λ₁` = Discharge exponent (unitless)  
-  - `v₀` = Reference velocity (m/s)
+  - `A_h` = Hillslope area (m²) ranges from (0,Inf).
+  - `L` = Link length (m) ranges from (0,Inf).
+  - `λ₁` = Discharge exponent (unitless) ranges from [0, 1). 
+  - `v₀` = Reference velocity (m/s) ranges from (0,Inf).
+  NOTE: All parameters must be positive and not zero. `λ₁` cannot be 1.
 
 ### Example Parameter File
 
@@ -127,7 +128,7 @@ for node in topo_order:
     idx = node_to_index[node]
     level = levels[node]
     parents = predecessors.get(node, [])
-    params = df['params'][df['stream']==node]
+    params = df['params'][df['stream']==node].values[0]
     row = {
         "index": idx,
         "node": node,
