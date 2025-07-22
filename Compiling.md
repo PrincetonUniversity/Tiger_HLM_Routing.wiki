@@ -7,6 +7,12 @@ Before compiling, it is strongly recommended that you clean any previously built
 make clean
 ```
 
+Load the required modules:
+```bash
+module load hdf5/gcc/1.14.4
+module load netcdf/gcc/hdf5-1.14.4/4.9.2
+```
+
 Then compile the project:
 
 ```bash
