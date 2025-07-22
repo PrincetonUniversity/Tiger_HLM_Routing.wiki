@@ -3,6 +3,14 @@ Provided with the code in the data folder is an example of routing hourly total 
 
 ## Quick Start
 
+First, load the required modules (below if for Tiger3):
+
+Load the required modules:
+```bash
+module load hdf5/gcc/1.14.4
+module load netcdf/gcc/hdf5-1.14.4/4.9.2
+```
+
 To run the example directly after compiling the script run the following command:
 
 ```bash
