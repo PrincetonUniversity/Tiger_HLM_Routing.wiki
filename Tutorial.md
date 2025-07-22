@@ -18,10 +18,10 @@ To run the example directly after compiling the script run the following command
 
 This should generate the following in the `/data/outputs/` folder
 ```bash
-mytimeseries_{}.nc
-mytimeseries_{}.nc
-snapshot_{}.nc
-snapshot_{}.nc
+mytimeseries_2017-01-01_00_00_00.nc  
+mytimeseries_2018-01-01_00_00_00.nc  
+snapshot_2017-01-01_00_00_00.nc  
+snapshot_2018-01-01_00_00_00.nc
 ```
 
 ## Example Details
