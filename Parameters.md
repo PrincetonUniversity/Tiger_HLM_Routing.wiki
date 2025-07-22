@@ -29,6 +29,7 @@ Refer to the [background documentation](https://github.com/PrincetonUniversity/T
   - `L` = Link length (m) ranges from (0,Inf).
   - `λ₁` = Discharge exponent (unitless) ranges from [0, 1). 
   - `v₀` = Reference velocity (m/s) ranges from (0,Inf).
+  
   NOTE: All parameters must be positive and not zero. `λ₁` cannot be 1.
 
 ### Example Parameter File
