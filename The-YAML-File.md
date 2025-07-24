@@ -103,7 +103,7 @@ output:
   - **`res_file`**: Path to CSV file listing the link IDs that contain reservoirs.
 
 - `runoff`
-  - **`folder`**: Path to the NetCDF file or folder containing multiple input files. All netcdf files in a path will be used in the simulation. 
+  - **`folder`**: Path to the folder containing netcdf input files. All netcdf files in a path will be used in the simulation. 
   - **`varname`**: Variable name in the NetCDF files (only if `flag = 1`).
   - **`id_varname`**: Name of the link ID variable (only if `flag = 1`).
   - **`resolution`**: Temporal resolution of the runoff data in minutes.
@@ -115,6 +115,9 @@ output:
     - `1` — Output links based on stream level.
     - `2` — Output specific list of links.
   - **`level`**: Stream level to include in output (only if `flag = 1`).
+  - **`resolution`**: Output time series resolution in minutes. This outputs the instantaneous value at a given resolution increment. 
   - **`link_list_filename`**: CSV file listing link IDs to output (only if `flag = 2`).
   - **`series_filepath`**: Base path for writing time series output files (e.g., `timeseries_{time}.nc`).
   - **`snapshot_filepath`**: Base path for writing state snapshots (e.g., `snapshot_{time}.nc`).
+  - **`max_output`**: Flag to control where to calculate and output time chunk maximum value per link. 
+  - **`max_output_filepath`**: Base path for writing maximum time chunk values (e.g., `max_output_{time}.nc`
