@@ -10,6 +10,8 @@ output:
   link_list_filename: "mylinks.csv"  # Required if flag = 2
   series_filepath: "/output/mytimeseries"
   snapshot_filepath: "/output/snapshot"
+  max_output: 0                             # Maximum time chunk calculation flag. 0 = no output, 1 = calculate maximum by link
+  max_output_filepath: '/output/max_output' # Required of max_output = 1
 ```
 
 ## Option Definitions
@@ -38,3 +40,7 @@ Each line corresponds to a LinkID to include in the outputs when flag = 2. Users
 ### Snapshots
 
 Restart files (called "snapshots") are generated during each write out after a chunk of runoff has been processed. These can be used to restart simulations by specifying the netCDF option in the [Initial Conditions](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Initial-Conditions) options. 
+
+### Maximum streamflow
+
+Files containing the maximum instantaneous streamflow for all stream links for a give time chunk are calculated after each chunk of runoff has been processed. They are in the same format as the snapshots but contain the maximum streamflow value from the simulations conducted during the time chunk at the 1-minute resolution. Users can use this option to avoid saving entire hydrographs if performing peak flow analysis. 
