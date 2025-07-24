@@ -22,7 +22,6 @@ solver:
   dt: 1.0
   rtol: 1E-6
   atol: 1E-9
-  simulation_resolution: 60
 
 parameters:
   filename: "parameter.csv"
@@ -46,7 +45,6 @@ reservoir:
   res_file: "myreslist.csv"
 
 runoff:
-  flag: 1 
   folder: "/runoff_data/"
   varname: "ro"
   id_varname: "LinkID"
@@ -56,9 +54,12 @@ runoff:
 output:
   flag: 1
   level: 4
+  resolution: 15
   link_list_filename: "mylinks.csv"
   series_filepath: "/output/mytimeseries"
   snapshot_filepath: "/output/snapshot"
+  max_output: 0
+  max_output_filepath: '/output/max_output'
 ```
 
 ## Parameter Definitions
@@ -73,7 +74,6 @@ output:
   - **`dt`**: Time step size in minutes. Users should leave at 1-minute.
   - **`rtol`**: Relative tolerance for the solver.
   - **`atol`**: Absolute tolerance for the solver.
-  - **`simulation_resolution`**: Temporal resolution of the simulation in minutes. NOTE: This also controls the resolution at which the parents are input to the child links and the output resolution. It is suggested that this matches the resolution of input runoff forcing.  
 
 - `parameters`
   - **`filename`**: Path to a CSV file containing per-link model parameters.
@@ -103,9 +103,6 @@ output:
   - **`res_file`**: Path to CSV file listing the link IDs that contain reservoirs.
 
 - `runoff`
-  - **`flag`**: Selects the runoff input method:
-    - `0` — Single NetCDF file with all time steps.
-    - `1` — Multiple NetCDF files, typically one per timestep or group.
   - **`folder`**: Path to the NetCDF file or folder containing multiple input files. All netcdf files in a path will be used in the simulation. 
   - **`varname`**: Variable name in the NetCDF files (only if `flag = 1`).
   - **`id_varname`**: Name of the link ID variable (only if `flag = 1`).
