@@ -29,6 +29,8 @@ The algorithm follows these steps:
 
 This structure is highly scalable: the more threads available, the more stream links can be processed in parallel. It is especially efficient for dense stream networks where each level contains many links.
 
+Furthermore, for subsetting the results to specified stream levels, resolutions, and estimation of maximum values, the same logic is applied allowing for efficient write out processes. 
+
 ## Thread Configuration
 By default, OpenMP runs with only 1 thread unless configured otherwise.
 
