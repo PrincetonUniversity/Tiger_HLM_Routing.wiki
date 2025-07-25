@@ -22,6 +22,8 @@ mytimeseries_2017-01-01_00_00_00.nc
 mytimeseries_2018-01-01_00_00_00.nc  
 snapshot_2017-01-01_00_00_00.nc  
 snapshot_2018-01-01_00_00_00.nc
+max_output_2017-01-01_00_00_00.nc
+max_output_2018-01-01_00_00_00.nc
 ```
 
 ## Example Details
