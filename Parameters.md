@@ -18,7 +18,7 @@ Refer to the [background documentation](https://github.com/PrincetonUniversity/T
 - **`level`**:  
   The stream level, starting from `0` (leaf nodes) up to the outlet. Used for level-based output and for validating network hierarchy.
 
-- **`parents_index`**:  
+- **`parents`**:  
   A semicolon-separated list of upstream `index` for the parent `LinkID`s. Leave blank for level 0 nodes (no upstream).
 
 - **`params`**:  
