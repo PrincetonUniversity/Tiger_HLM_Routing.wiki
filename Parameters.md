@@ -18,8 +18,8 @@ Refer to the [background documentation](https://github.com/PrincetonUniversity/T
 - **`level`**:  
   The stream level, starting from `0` (leaf nodes) up to the outlet. Used for level-based output and for validating network hierarchy.
 
-- **`parents`**:  
-  A semicolon-separated list of upstream `LinkID`s. Leave blank for level 0 nodes (no upstream).
+- **`parents_index`**:  
+  A semicolon-separated list of upstream `index` for the parent `LinkID`s. Leave blank for level 0 nodes (no upstream).
 
 - **`params`**:  
   Semicolon-separated routing parameters for each stream link in the format:  
@@ -38,8 +38,8 @@ Refer to the [background documentation](https://github.com/PrincetonUniversity/T
 index,node,level,parents,params
 0,1001,0,,500.0;300.0;0.1;0.5
 1,1002,0,,450.0;280.0;0.1;0.5
-2,2001,1,1001;1002,950.0;500.0;0.2;0.6
-3,3000,2,2001,1100.0;700.0;0.25;0.7
+2,2001,1,0;1,950.0;500.0;0.2;0.6
+3,3000,2,2,1100.0;700.0;0.25;0.7
 ```
 
 ### Notes:
