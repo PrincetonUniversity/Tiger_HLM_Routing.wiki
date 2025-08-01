@@ -3,7 +3,7 @@ Provided with the code in the data folder is an example of routing hourly total 
 
 ## Quick Start
 
-First, compile the program using the information found on the [Compiling](empty) page.
+First, compile the program using the information found on the [Compiling](https://github.com/PrincetonUniversity/Tiger_HLM_Routing/wiki/Compiling) page.
 
 Second, load the required modules (below if for Tiger3):
 
