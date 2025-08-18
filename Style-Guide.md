@@ -1,6 +1,6 @@
 ## General C++ Style Guidelines
 
-The Tiger HLM routing code is written in C++, utilizing some functions from native C libraries. As of now, it consists of approximately 1,377 lines of C++ code. The codebase follows a **procedure-oriented programming (POP)** structure, with the logic broken into many small, modular functions.
+The Tiger HLM routing code is written in C++, utilizing some functions from native C libraries. As of now, it consists of approximately 1,400 lines of C++ code. The codebase follows a **procedure-oriented programming (POP)** structure, with the logic broken into many small, modular functions.
 
 While the current program is relatively small, additional modules and functionality will be added over time. To ensure long-term maintainability, performance, and readability, the following guidelines must be followed when editing or extending the codebase:
 
@@ -8,7 +8,7 @@ While the current program is relatively small, additional modules and functional
 
 ### Language and Compilation
 - All code must conform to the **C++17 standard**.
-- Code must compile cleanly using `g++` without warnings or errors.
+- Code must compile cleanly using `icpx` without warnings or errors.
 
 ---
 
