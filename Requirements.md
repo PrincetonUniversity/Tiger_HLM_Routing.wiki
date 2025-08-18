@@ -15,7 +15,7 @@ The `NETCDF_PATH` environment variable must be set to the NetCDF installation di
 - `include/` — for header files
 - `lib64/` — for compiled libraries
 
-> Note: The latest version of the GNU compiler (`g++`) is recommended for portability, while the Intel compiler (`icc`) may yield better performance on Intel hardware through vectorization. Ensure your compiler supports the OpenMP standard used in your environment.
+> Note: The latest version of the Intel compiler (`icpx`) is recommend as the code as been heavily tested on this set up (see the Makefile). Ensure your compiler supports the OpenMP standard used in your environment.
 
 ---
 
@@ -28,7 +28,7 @@ The `NETCDF_PATH` environment variable must be set to the NetCDF installation di
 
 The provided build system includes a Bash script and a Makefile designed to automate the compilation process. The script is intended for use in module-managed environments such as HPC systems and begins by loading required software modules, including specific versions of HDF5 and NetCDF.
 
-The Makefile uses `g++` as the default compiler and is configured with optimization flags for high-performance execution on the local machine architecture. It enables OpenMP for shared-memory parallelism and uses the C++17 standard. Linking is set up to include Boost.System and NetCDF libraries, with paths dynamically resolved based on the `NETCDF_PATH` environment variable.
+The Makefile uses icpx` as the default compiler and is configured with optimization flags for high-performance execution on the Tiger3 machine architecture. It enables OpenMP for shared-memory parallelism and uses the C++17 standard. Linking is set up to include Boost.System and NetCDF libraries, with paths dynamically resolved based on the `NETCDF_PATH` environment variable.
 
 A clean build process is enforced by removing previous compilation artifacts before rebuilding. The Makefile also includes an alternative configuration for debug builds, which can be activated by modifying the compiler flags.
 
