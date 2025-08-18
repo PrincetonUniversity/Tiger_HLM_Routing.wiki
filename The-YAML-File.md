@@ -19,9 +19,10 @@ time:
   calendar: "julian"
 
 solver:
+  rk4_level: 0
   dt: 1.0
-  rtol: 1E-6
-  atol: 1E-9
+  rtol: 1E-4
+  atol: 1E-6
 
 parameters:
   filename: "parameter.csv"
@@ -71,6 +72,7 @@ output:
     - `"no_leap"` — simplified calendar without leap years.
 
 - `solver`
+  - **`rk4_level`**: Level at which to use RK4 fixed step solver. Users should use only for level 0 or level 1.
   - **`dt`**: Time step size in minutes. Users should leave at 1-minute.
   - **`rtol`**: Relative tolerance for the solver.
   - **`atol`**: Absolute tolerance for the solver.
