@@ -8,8 +8,10 @@ First, compile the program using the information found on the [Compiling](https:
 Second, load the required modules (below if for Tiger3):
 
 ```bash
-module load hdf5/gcc/1.14.4
-module load netcdf/gcc/hdf5-1.14.4/4.9.2
+module load intel/2024.2 #optional, but some HDF5/NetCDF modules require it
+module load intel-oneapi/2024.2   # Optional, but some HDF5/NetCDF modules require it
+module load hdf5/oneapi-2024.2/1.14.4   
+module load netcdf/oneapi-2024.2/hdf5-1.14.4/4.9.2
 ```
 
 Third, create the output directory:
