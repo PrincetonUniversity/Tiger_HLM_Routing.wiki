@@ -9,6 +9,7 @@
 * [Background](Background)
 * [Compiling](Compiling)
 * [OpenMP](OpenMP)
+* [Solver](Solver)
 * [The YAML File](The-YAML-File)
 * [Parameters](Parameters)
 * [Initial Conditions](Initial-Conditions)
