@@ -9,8 +9,10 @@ make clean
 
 Load the required modules:
 ```bash
-module load hdf5/gcc/1.14.4
-module load netcdf/gcc/hdf5-1.14.4/4.9.2
+module load intel/2024.2
+module load intel-oneapi/2024.2
+module load hdf5/oneapi-2024.2/1.14.4   
+module load netcdf/oneapi-2024.2/hdf5-1.14.4/4.9.2
 ```
 
 Then compile the project:
@@ -36,14 +38,10 @@ Additionally, if compiling on Tiger3 you can directly use the compile script pro
 The code uses the GNU C++ compiler (`g++`) and is written in **C++17**. The Makefile includes optimization flags designed to improve performance on modern hardware:
 
 ```makefile
-CXX := g++
-CXXFLAGS := -O3 -march=native -ffast-math -funroll-loops -fopenmp -DNDEBUG -std=c++17
-```
-
-If you need to debug the code, an alternative debug configuration is also included (commented out):
-
-```makefile
-# CXXFLAGS := -O0 -g -std=c++17 -fno-omit-frame-pointer -fopenmp
+CXX := icpx
+CXXFLAGS := -O3 -ipo -fp-model fast=2 -qopenmp -fma \
+            -xSapphireRapids -qopt-report-phase=vec -qopt-prefetch \
+            -Rpass=loop-vectorize -Rpass=inline -DNDEBUG -std=c++17
 ```
 
 The following libraries are linked during the build:
@@ -74,10 +72,11 @@ The code is portable and should compile with any modern C++ compiler that suppor
 * Boost
 * NetCDF
 
-The default compiler is `g++`, but you may adapt the `Makefile` for use with:
+The default compiler is `icpx`, but you may adapt the `Makefile` for use with:
 
 * Intel (icpc / icpx)
+* gcc
 * Clang (with OpenMP support)
 * Cray, PGI, or IBM XL C++ compilers
 
-For best results, use the latest version of your compiler, especially if building with OpenMP. Some older versions of Clang may not support OpenMP reliably.
+For best results, use the latest version of your compiler, especially if building with OpenMP. Some older versions of Clang may not support OpenMP reliably. Additionally, use what is best for the HPC system at your institution. 
