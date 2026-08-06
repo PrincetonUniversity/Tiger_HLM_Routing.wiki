@@ -4,6 +4,7 @@
 * [Download](Download)
 * [Requirements](Requirements)
 * [Tutorial](Tutorial)
+* [FAQ](FAQ)
 
 <u>User Guide</u>
 * [Background](Background)
