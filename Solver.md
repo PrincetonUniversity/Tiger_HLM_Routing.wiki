@@ -4,7 +4,7 @@
 This solver addresses non-linear routing equations by integrating user-specified ordinary differential equations (ODEs). It leverages adaptive and fixed-step Runge-Kutta methods to balance accuracy and computational efficiency.
 
 ## Integration Methods
-- **RK45 (Dormand-Prince)**: The default solver is an adaptive Runge-Kutta-Fehlberg 4(5) method (RK45), which dynamically adjusts step sizes to meet user-defined error tolerances. This ensures accurate solutions for stiff or highly non-linear routing problems.  
+- **RK45 (Dormand-Prince)**: The default solver is an adaptive Runge-Kutta 4(5) method (RK45), which dynamically adjusts step sizes to meet user-defined error tolerances. This ensures accurate solutions for stiff or highly non-linear routing problems.  
 - **RK4 Fixed Step**: For performance optimization, users can select predefined levels where a classical Runge-Kutta 4th-order (RK4) fixed-step method is applied. This provides faster computation when strict adaptive control is not critical.
 
 ## User Configuration
